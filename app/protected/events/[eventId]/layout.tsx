@@ -1,10 +1,9 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
-export default async function EventLayout({
-  children,
+async function EventTabNav({
   params,
 }: {
-  children: React.ReactNode;
   params: Promise<{ eventId: string }>;
 }) {
   const { eventId } = await params;
@@ -19,18 +18,32 @@ export default async function EventLayout({
   ];
 
   return (
+    <nav className="flex gap-1 border-b">
+      {tabs.map((tab) => (
+        <Link
+          key={tab.href}
+          href={tab.href}
+          className="px-4 py-2 text-sm font-medium hover:text-foreground"
+        >
+          {tab.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+export default function EventLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ eventId: string }>;
+}) {
+  return (
     <div className="flex flex-col gap-6">
-      <nav className="flex gap-1 border-b">
-        {tabs.map((tab) => (
-          <Link
-            key={tab.href}
-            href={tab.href}
-            className="px-4 py-2 text-sm font-medium hover:text-foreground"
-          >
-            {tab.label}
-          </Link>
-        ))}
-      </nav>
+      <Suspense fallback={<nav className="h-10 border-b" />}>
+        <EventTabNav params={params} />
+      </Suspense>
       {children}
     </div>
   );
