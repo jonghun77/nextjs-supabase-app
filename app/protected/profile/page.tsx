@@ -7,9 +7,9 @@ export default async function ProfilePage() {
   const profile = await getProfile();
 
   return (
-    <div className="flex-1 w-full flex flex-col gap-8 max-w-xl">
+    <div className="flex w-full max-w-xl flex-1 flex-col gap-8">
       <div>
-        <h2 className="font-bold text-2xl mb-1">내 프로필</h2>
+        <h2 className="mb-1 text-2xl font-bold">내 프로필</h2>
         <p className="text-sm text-muted-foreground">
           프로필 정보를 수정하고 저장하세요.
         </p>
@@ -64,7 +64,7 @@ export default async function ProfilePage() {
             placeholder="간단한 자기소개를 입력하세요."
             defaultValue={profile?.bio ?? ""}
             rows={4}
-            className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring resize-none"
+            className="flex w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           />
         </div>
 

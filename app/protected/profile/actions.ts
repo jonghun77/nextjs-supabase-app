@@ -7,7 +7,9 @@ import { redirect } from "next/navigation";
 export async function getProfile(): Promise<Profile | null> {
   const supabase = await createClient();
 
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) redirect("/auth/login");
 
   const { data, error } = await supabase
@@ -23,15 +25,17 @@ export async function getProfile(): Promise<Profile | null> {
 export async function updateProfile(formData: FormData): Promise<void> {
   const supabase = await createClient();
 
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) redirect("/auth/login");
 
   const updates: ProfileUpdate = {
-    username: formData.get("username") as string || null,
-    full_name: formData.get("full_name") as string || null,
-    avatar_url: formData.get("avatar_url") as string || null,
-    website: formData.get("website") as string || null,
-    bio: formData.get("bio") as string || null,
+    username: (formData.get("username") as string) || null,
+    full_name: (formData.get("full_name") as string) || null,
+    avatar_url: (formData.get("avatar_url") as string) || null,
+    website: (formData.get("website") as string) || null,
+    bio: (formData.get("bio") as string) || null,
   };
 
   await supabase.from("profiles").update(updates).eq("id", user.id);

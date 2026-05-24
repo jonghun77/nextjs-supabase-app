@@ -5,12 +5,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev      # 개발 서버 실행 (localhost:3000)
-npm run build    # 프로덕션 빌드
-npm run lint     # ESLint 실행
+npm run dev           # 개발 서버 실행 (localhost:3000)
+npm run build         # 프로덕션 빌드
+npm run lint          # ESLint 실행
+npm run lint:fix      # ESLint 자동 수정
+npm run format        # Prettier 전체 포맷
+npm run format:check  # Prettier 포맷 검사 (수정 없음, CI용)
+npm run typecheck     # TypeScript 타입 오류 검사
+npm run check         # typecheck + lint + format:check 전체 검사
 ```
 
 테스트 설정 없음.
+
+**pre-commit hook**: 커밋 시 lint-staged가 자동으로 staged 파일에 ESLint fix + Prettier 적용.
 
 ## Environment Variables
 
@@ -33,10 +40,10 @@ Next.js 15 App Router + Supabase 인증 스타터킷. 강의용 학습 프로젝
 
 Supabase 클라이언트는 사용 위치에 따라 **반드시 다른 파일**에서 import:
 
-| 사용 위치 | import 경로 |
-|---|---|
+| 사용 위치                                      | import 경로             |
+| ---------------------------------------------- | ----------------------- |
 | Server Component, Server Action, Route Handler | `@/lib/supabase/server` |
-| Client Component (`"use client"`) | `@/lib/supabase/client` |
+| Client Component (`"use client"`)              | `@/lib/supabase/client` |
 
 두 클라이언트 모두 전역 변수에 저장 금지 (Fluid compute 호환성). 매번 함수 내에서 새로 생성.
 
@@ -61,6 +68,7 @@ Supabase 클라이언트는 사용 위치에 따라 **반드시 다른 파일**�
 자주 쓰는 타입 단축키가 맨 아래에 export되어 있음: `Profile`, `ProfileInsert`, `ProfileUpdate`.
 
 타입 재생성 명령:
+
 ```bash
 npx supabase gen types typescript --project-id <project-id> > lib/database.types.ts
 ```
@@ -83,14 +91,14 @@ Next.js 15에서 `params`와 `searchParams`는 비동기:
 export default async function Page({
   params,
 }: {
-  params: Promise<{ id: string }>
+  params: Promise<{ id: string }>;
 }) {
-  const { id } = await params
+  const { id } = await params;
 }
 
 // ❌ 금지 (15.x에서 에러 발생)
 export default function Page({ params }: { params: { id: string } }) {
-  const user = getUser(params.id)
+  const user = getUser(params.id);
 }
 ```
 
@@ -111,9 +119,9 @@ export default function Page({ params }: { params: { id: string } }) {
 ### Path Aliases
 
 ```typescript
-import { Button } from '@/components/ui/button'  // ✅
-import { cn } from '@/lib/utils'                  // ✅
-import { Button } from '../../../components/...'  // ❌
+import { Button } from "@/components/ui/button"; // ✅
+import { cn } from "@/lib/utils"; // ✅
+import { Button } from "../../../components/..."; // ❌
 ```
 
 정의된 별칭: `@/components`, `@/lib`, `@/hooks`, `@/ui` (`@/components/ui`).
@@ -130,7 +138,9 @@ import { redirect } from "next/navigation";
 
 export async function someAction(formData: FormData) {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) redirect("/auth/login");
   // ...
 }
